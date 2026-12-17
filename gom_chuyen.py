@@ -1,0 +1,52 @@
+
+def group_by_district(trips, districts):
+    # Mỗi quận có một list riêng.
+    groups = {district: [] for district in districts}
+
+    for code, district in trips:
+        if district in groups:
+            groups[district].append(code)
+        else:
+            # Gom chuyến ngoài danh sách vào khóa "Khác".
+            groups.setdefault("Khác", []).append(code)
+
+    return groups
+
+
+def busiest(groups):
+    # Không có quận nào.
+    if not groups:
+        return None
+
+    busiest_district = None
+    max_trips = -1
+
+    # Duyệt theo thứ tự khóa để giữ quận đứng trước khi bằng nhau.
+    for district, codes in groups.items():
+        if len(codes) > max_trips:
+            max_trips = len(codes)
+            busiest_district = district
+
+    return busiest_district
+
+
+# Kịch bản kiểm tra
+trips = [
+    ("CX101", "Ba Đình"),
+    ("CX102", "Cầu Giấy"),
+    ("CX103", "Ba Đình"),
+    ("CX104", "Long Biên"),
+    ("CX105", "Cầu Giấy"),
+    ("CX106", "Ba Đình"),
+    ("CX107", "Gia Lâm")
+]
+
+groups = group_by_district(
+    trips,
+    ["Ba Đình", "Cầu Giấy", "Hai Bà Trưng"]
+)
+
+for district in groups:
+    print(district, "->", groups[district])
+
+print("Đông nhất:", busiest(groups))
